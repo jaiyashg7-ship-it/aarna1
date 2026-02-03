@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aarna 🧸💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Comic Sans MS', cursive;
+        background: radial-gradient(circle at top, #ffb6e6, #120012);
+        color: white;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Teddy */
+    #teddy {
+        position: absolute;
+        bottom: 25px;
+        left: -160px;
+        font-size: 110px;
+        animation: walk 10s linear infinite, bounce 1s infinite alternate;
+        z-index: 1;
+    }
+
+    @keyframes walk {
+        0% { left: -160px; }
+        100% { left: 110%; }
+    }
+
+    @keyframes bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-15px); }
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        position: absolute;
+        z-index: 2;
+    }
+
+    #yes {
+        background: #ff4fa3;
+        color: white;
+        left: 42%;
+        top: 300px;
+        box-shadow: 0 0 15px #ff4fa3;
+    }
+
+    #no {
+        background: black;
+        color: pink;
+        left: 55%;
+        top: 300px;
+        box-shadow: 0 0 15px pink;
+    }
+
+    #letter {
+        display: none;
+        background: rgba(0,0,0,0.7);
+        padding: 30px;
+        border-radius: 20px;
+        width: 60%;
+        margin: auto;
+        margin-top: 200px;
+        font-size: 20px;
+        z-index: 2;
+        position: relative;
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        color: pink;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(100vh) scale(0.5);
+            opacity: 0;
+        }
+        20% { opacity: 1; }
+        100% {
+            transform: translateY(-10vh) scale(1.2);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Do you want to read the letter? 💌</h1>
+
+<div id="teddy">🧸👋</div>
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+
+<div id="letter">
+    <h2>Hey Aarna 💖</h2>
+    <p>
+        I just wanted to tell you that talking to you genuinely makes my day better.
+        Whenever I talk to you, I’m never bored — not even for a second.
+        You have such a comforting and fun vibe that everything feels lighter.
+        I really appreciate you and I’m glad I get to talk to you 🧸💞
+    </p>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9b5cce9a6c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const letter = document.getElementById("letter");
+    const music = document.getElementById("music");
+    const teddy = document.getElementById("teddy");
+
+    let yesClicks = 0;
+
+    function moveButton(btn) {
+        const x = Math.random() * (window.innerWidth - 150);
+        const y = Math.random() * (window.innerHeight - 150);
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+    // Teddy animation cycle (wave → hug)
+    let teddyStates = ["🧸👋", "🧸💞"];
+    let stateIndex = 0;
+    setInterval(() => {
+        teddy.textContent = teddyStates[stateIndex];
+        stateIndex = (stateIndex + 1) % teddyStates.length;
+    }, 1200);
+
+    noBtn.addEventListener("click", () => {
+        moveButton(noBtn);
+    });
+
+    yesBtn.addEventListener("click", () => {
+        music.play();
+        yesClicks++;
+
+        if (yesClicks <= 5) {
+            moveButton(yesBtn);
+        } else {
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+            document.querySelector("h1").style.display = "none";
+            letter.style.display = "block";
+
+            // Teddy holds heart forever 💖
+            teddy.textContent = "🧸💗";
+            teddy.style.animation = "bounce 1s infinite alternate";
+            teddy.style.left = "50%";
+            teddy.style.transform = "translateX(-50%)";
+        }
+    });
+
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
